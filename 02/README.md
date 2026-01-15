@@ -63,13 +63,41 @@ Ensure your latest changes are pushed to a GitHub repository.
 ### 4. Environment Variables
 You MUST add the following environment variables in the Vercel dashboard:
 - `VITE_SUPABASE_URL`: Your Supabase Project URL.
-- `VITE_SUPABASE_ANON_KEY`: Your Supabase Anonymous Key.
+- `VITE_SUPABASE_PUBLISHABLE_KEY`: Your Supabase Anonymous/Publishable Key.
 
 ### 5. Deploy
 Click **Deploy**. Vercel will build the project and provide a live URL.
 
 > [!NOTE]
 > The `vercel.json` file in the root ensures that client-side routing (React Router) works correctly by rewriting all requests to `index.html`.
+
+## Deployment on Netlify
+
+To deploy this project on Netlify, follow these steps:
+
+### 1. Push to GitHub
+Ensure your latest changes are pushed to a GitHub repository.
+
+### 2. Import Project to Netlify
+1. Log in to [Netlify](https://www.netlify.com).
+2. Click **Add new site** > **Import an existing project**.
+3. Connect your GitHub account and select the repository.
+
+### 3. Configure Build Settings
+- **Base directory**: `02`
+- **Build command**: `npm run build`
+- **Publish directory**: `dist`
+
+### 4. Environment Variables
+In the Netlify dashboard, go to **Site settings** > **Environment variables** and add:
+- `VITE_SUPABASE_URL`: Your Supabase Project URL.
+- `VITE_SUPABASE_PUBLISHABLE_KEY`: Your Supabase Anonymous/Publishable Key.
+
+### 5. Deploy
+Click **Deploy site**. Netlify will build and host your application.
+
+> [!NOTE]
+> The `netlify.toml` file in the `02` folder automatically handles these build settings and ensures client-side routing works for Single Page Applications (SPA).
 
 ## Administrative Features
 
